@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavrick Malengreaux — Ingénieur de Gestion | Data & Finance</title>
+    <meta name="description" content="Portfolio de Mavrick Malengreaux — Ingénieur de gestion, expert en analyse budgétaire, data analysis, automatisation IA et gestion financière. Basé en Belgique.">
+    <meta name="keywords" content="data analyst, ingénieur de gestion, analyse budgétaire, finance, SAP, Power BI, VBA, Excel, Power Automate, automatisation, IA, Belgique, Wallonie">
+    <meta name="author" content="Mavrick Malengreaux">
+    <meta property="og:title" content="Mavrick Malengreaux — Data & Finance Expert">
+    <meta property="og:description" content="Ingénieur de gestion spécialisé en analyse budgétaire, data analysis et automatisation IA.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-light: #e8edfb;
+            --primary-dark: #0f3a8e;
+            --accent: #0ea5e9;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span { color: var(--text); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary) !important;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.85rem !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark) !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: var(--transition);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 2rem 80px;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 50%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26,86,219,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text { z-index: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-badge i { font-size: 0.75rem; }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(26,86,219,0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26,86,219,0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 0.15rem;
+        }
+
+        .hero-photo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 340px;
+            height: 420px;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .photo-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: var(--primary);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--bg-alt); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .about-text p:first-child {
+            font-size: 1.08rem;
+            color: var(--text);
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .skill-category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-category-icon i {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .skill-category h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .skill-tag .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* ===== EXPERIENCE ===== */
+        .experience { background: var(--bg-alt); }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent), var(--border));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.35rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--bg-alt);
+            z-index: 1;
+        }
+
+        .timeline-item.current .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(26,86,219,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(26,86,219,0.2); }
+            50% { box-shadow: 0 0 0 8px rgba(26,86,219,0.1); }
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--text-lighter);
+            font-weight: 500;
+            background: var(--bg-alt);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .timeline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-description li {
+            padding: 0.35rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .timeline-description li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+        }
+
+        .timeline-tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* ===== EDUCATION ===== */
+        .education-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .education-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .education-icon i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .education-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-card .school {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-card .year {
+            font-size: 0.88rem;
+            color: var(--text-lighter);
+            font-weight: 500;
+        }
+
+        .education-card .specialization {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        /* ===== LANGUAGES ===== */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .lang-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .lang-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .lang-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lang-level {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .lang-desc {
+            font-size: 0.78rem;
+            color: var(--text-lighter);
+        }
+
+        .lang-bar {
+            height: 4px;
+            background: var(--bg-alt);
+            border-radius: 4px;
+            margin-top: 0.75rem;
+            overflow: hidden;
+        }
+
+        .lang-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 1s ease;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: linear-gradient(135deg, var(--text) 0%, #0f172a 100%);
+            color: white;
+        }
+
+        .contact .section-label { color: var(--accent); }
+        .contact .section-title { color: white; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .contact-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-card i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-card h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-card p {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 1.5rem 2rem;
+            font-size: 0.8rem;
+            color: var(--text-lighter);
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+        }
+
+        .project-icon.blue { background: var(--primary-light); color: var(--primary); }
+        .project-icon.green { background: #ecfdf5; color: #059669; }
+        .project-icon.purple { background: #f3e8ff; color: #7c3aed; }
+
+        .project-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+        }
+
+        .project-status.in-progress {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .project-status.planned {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .project-status.active {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(255,255,255,0.98);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--border);
+                gap: 1rem;
+            }
+            .hamburger { display: flex; }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .hero-text { order: 2; }
+            .hero-photo { order: 1; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-actions { justify-content: center; }
+            .hero-stats { justify-content: center; }
+
+            .photo-wrapper {
+                width: 220px;
+                height: 280px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline { padding-left: 1.5rem; }
+
+            .timeline-header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section { padding: 3rem 1.25rem; }
+            .hero { padding: 100px 1.25rem 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">M<span>.</span>Malengreaux</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#experience">Parcours</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#education">Formation</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-circle-check"></i>
+                Disponible pour de nouvelles opportunités
+            </div>
+            <h1>
+                Ingénieur de gestion<br>
+                <span class="highlight">Data & Finance</span>
+            </h1>
+            <p class="hero-subtitle">
+                J'allie expertise budgétaire, analyse de données et automatisation IA pour transformer les chiffres en décisions stratégiques. Actuellement attaché budgétaire au SPW Mobilité & Infrastructure.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Me contacter
+                </a>
+                <a href="#experience" class="btn btn-outline">
+                    <i class="fas fa-briefcase"></i> Mon parcours
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">+3 ans</div>
+                    <div class="stat-label">Gestion budgétaire</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1,8M€+</div>
+                    <div class="stat-label">Budget géré</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Personnes encadrées</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <div class="photo-wrapper">
+                <img src="photo.jpg" alt="Mavrick Malengreaux — Ingénieur de gestion, Data & Finance" loading="eager">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">À propos</div>
+            <h2 class="section-title">Un profil hybride Finance & Data</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-up">
+                <p>
+                    Diplômé Ingénieur de gestion de l'Université de Mons avec une spécialisation en compétences informatiques et prise de décision, je combine une solide formation en sciences de gestion avec une appétence marquée pour la data et l'automatisation.
+                </p>
+                <p>
+                    En tant qu'attaché budgétaire à la Région wallonne (SPW Mobilité & Infrastructure), je gère un budget de plus de 1,8 million d'euros, encadre une équipe comptable de 6 personnes, et produis des reportings budgétaires réguliers à destination de la direction.
+                </p>
+                <p>
+                    Ma valeur ajoutée ? J'automatise les processus. J'ai développé des systèmes VBA pour les tableaux de bord, mis en place un assistant IA pour le suivi quotidien des réponses, et automatisé la préparation des réunions — le tout permettant un gain de temps d'environ 10% sur les tâches récurrentes.
+                </p>
+                <p>
+                    Mon objectif : évoluer vers des rôles où data analysis, business intelligence et gestion financière se rencontrent.
+                </p>
+            </div>
+            <div class="about-highlights fade-up">
+                <div class="highlight-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Analyse budgétaire</h4>
+                    <p>Reporting 3x/mois, tableaux de bord, analyse macro et suivi des KPIs financiers</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>Automatisation & IA</h4>
+                    <p>VBA avancé, Power Automate, automatisation IA des processus budgétaires quotidiens</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Management</h4>
+                    <p>Gestion d'équipe comptable, coordination inter-services, encadrement terrain</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Compétences techniques</div>
+            <h2 class="section-title">Outils & Technologies</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category fade-up">
+                <div class="skill-category-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Data & Business Intelligence</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><span class="dot"></span> SAP</span>
+                    <span class="skill-tag"><span class="dot"></span> Power BI</span>
+                    <span class="skill-tag"><span class="dot"></span> Tableau</span>
+                    <span class="skill-tag"><span class="dot"></span> Power Automate</span>
+                    <span class="skill-tag"><span class="dot"></span> Bases de données</span>
+                    <span class="skill-tag"><span class="dot"></span> KPI & Dashboards</span>
+                </div>
+            </div>
+            <div class="skill-category fade-up">
+                <div class="skill-category-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Programmation & Automatisation</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><span class="dot"></span> VBA / Macros</span>
+                    <span class="skill-tag"><span class="dot"></span> Excel avancé</span>
+                    <span class="skill-tag"><span class="dot"></span> Automatisation IA</span>
+                    <span class="skill-tag"><span class="dot"></span> Power Automate</span>
+                    <span class="skill-tag"><span class="dot"></span> LaTeX</span>
+                    <span class="skill-tag"><span class="dot"></span> Scripting</span>
+                </div>
+            </div>
+            <div class="skill-category fade-up">
+                <div class="skill-category-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>Finance & Gestion</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><span class="dot"></span> Analyse budgétaire</span>
+                    <span class="skill-tag"><span class="dot"></span> Reporting financier</span>
+                    <span class="skill-tag"><span class="dot"></span> Comptabilité publique</span>
+                    <span class="skill-tag"><span class="dot"></span> Conseil financier</span>
+                    <span class="skill-tag"><span class="dot"></span> Gestion d'équipe</span>
+                    <span class="skill-tag"><span class="dot"></span> Gestion de projet</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section class="experience" id="experience">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Parcours professionnel</div>
+            <h2 class="section-title">Expériences</h2>
+        </div>
+        <div class="timeline fade-up">
+
+            <!-- Current -->
+            <div class="timeline-item current">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-badge"><i class="fas fa-circle"></i> Poste actuel</div>
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Attaché Budgétaire</div>
+                            <div class="timeline-company">Région wallonne — SPW Mobilité & Infrastructure</div>
+                        </div>
+                        <div class="timeline-date">Mai 2023 — Aujourd'hui</div>
+                    </div>
+                    <ul class="timeline-description">
+                        <li>Gestion et suivi d'un budget de <strong>+1,8 million d'euros</strong> avec production de <strong>reportings budgétaires 3 fois par mois</strong></li>
+                        <li>Encadrement d'une <strong>équipe comptable de 6 personnes</strong> : coordination, répartition des tâches et suivi de la performance</li>
+                        <li>Création de <strong>tableaux de bord automatisés</strong> via VBA pour le suivi budgétaire, utilisés <strong>4 fois par mois</strong></li>
+                        <li>Mise en place d'une <strong>automatisation IA</strong> pour le suivi quotidien des réponses et la préparation des réunions (4x/mois)</li>
+                        <li>Rédaction de rapports d'analyse budgétaire et recommandations à destination de la direction</li>
+                    </ul>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">SAP</span>
+                        <span class="timeline-tag">VBA</span>
+                        <span class="timeline-tag">Excel</span>
+                        <span class="timeline-tag">IA</span>
+                        <span class="timeline-tag">Reporting</span>
+                        <span class="timeline-tag">Management</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OVB -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Conseiller Financier</div>
+                            <div class="timeline-company">OVB Allfinanz</div>
+                        </div>
+                        <div class="timeline-date">Juil. 2022 — Fév. 2023</div>
+                    </div>
+                    <ul class="timeline-description">
+                        <li>Accueil et accompagnement de clients dans la <strong>gestion de leurs actifs</strong> et la planification financière</li>
+                        <li>Création d'<strong>outils de suivi financier d'équipe</strong> (tableaux de bord personnalisés)</li>
+                        <li>Analyse budgétaire individuelle et <strong>comparaison macro-assurance</strong> pour optimiser les portefeuilles clients</li>
+                    </ul>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Conseil</span>
+                        <span class="timeline-tag">Finance</span>
+                        <span class="timeline-tag">Dashboards</span>
+                        <span class="timeline-tag">Assurance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMCV -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Chargé de Projet — Data & Études de marché</div>
+                            <div class="timeline-company">AMCV</div>
+                        </div>
+                        <div class="timeline-date">Déc. 2021 — Avr. 2022</div>
+                    </div>
+                    <ul class="timeline-description">
+                        <li>Conception et gestion de <strong>bases de données</strong> pour la mise en avant d'un site commercial</li>
+                        <li>Réalisation de <strong>relevés terrain</strong> pour optimiser les études de marché</li>
+                        <li>Analyse de données collectées et formulation de recommandations stratégiques</li>
+                    </ul>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Bases de données</span>
+                        <span class="timeline-tag">Études de marché</span>
+                        <span class="timeline-tag">Gestion de projet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professeur -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Professeur Privé</div>
+                            <div class="timeline-company">Indépendant</div>
+                        </div>
+                        <div class="timeline-date">Déc. 2016 — Mai 2023</div>
+                    </div>
+                    <ul class="timeline-description">
+                        <li>Enseignement en <strong>finance, statistiques, mathématiques et intelligence artificielle</strong> auprès de 30+ étudiants (secondaire et universitaire)</li>
+                        <li>Capacité à vulgariser des concepts complexes et à adapter la pédagogie au niveau de chaque élève</li>
+                    </ul>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Finance</span>
+                        <span class="timeline-tag">Statistiques</span>
+                        <span class="timeline-tag">IA</span>
+                        <span class="timeline-tag">Pédagogie</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="projects" id="projects">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Projets & Objectifs</div>
+            <h2 class="section-title">Ce sur quoi je travaille</h2>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card fade-up">
+                <div class="project-icon blue">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Automatisations IA avancées</h3>
+                <p>
+                    Développement d'automatisations intelligentes pour optimiser les processus budgétaires et administratifs. L'objectif : aller au-delà des macros classiques en intégrant des modèles d'IA capables de traiter, analyser et synthétiser des données de manière autonome.
+                </p>
+                <span class="project-status in-progress"><i class="fas fa-spinner"></i> En cours</span>
+                <div class="project-tags">
+                    <span class="project-tag">IA générative</span>
+                    <span class="project-tag">Automatisation</span>
+                    <span class="project-tag">Traitement de données</span>
+                    <span class="project-tag">Productivité</span>
+                </div>
+            </div>
+
+            <div class="project-card fade-up">
+                <div class="project-icon green">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Workflows Power Automate</h3>
+                <p>
+                    Conception de flux automatisés avec Microsoft Power Automate pour connecter les outils métier (Excel, SAP, Outlook) et réduire les tâches manuelles récurrentes. Focus sur l'intégration entre systèmes et la notification intelligente.
+                </p>
+                <span class="project-status active"><i class="fas fa-check-circle"></i> Actif</span>
+                <div class="project-tags">
+                    <span class="project-tag">Power Automate</span>
+                    <span class="project-tag">Microsoft 365</span>
+                    <span class="project-tag">Intégration SAP</span>
+                    <span class="project-tag">Workflow</span>
+                </div>
+            </div>
+
+            <div class="project-card fade-up">
+                <div class="project-icon purple">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Montée en compétences Data & IA</h3>
+                <p>
+                    Formation continue en data analysis et intelligence artificielle : approfondissement de Power BI, exploration des outils de machine learning, et veille technologique sur les solutions d'automatisation IA appliquées à la finance publique.
+                </p>
+                <span class="project-status planned"><i class="fas fa-arrow-up"></i> En progression</span>
+                <div class="project-tags">
+                    <span class="project-tag">Power BI avancé</span>
+                    <span class="project-tag">Machine Learning</span>
+                    <span class="project-tag">Formation continue</span>
+                    <span class="project-tag">Veille IA</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Education -->
+<section class="education" id="education">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Formation</div>
+            <h2 class="section-title">Diplôme</h2>
+        </div>
+        <div class="education-card fade-up">
+            <div class="education-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Master — Ingénieur de Gestion</h3>
+            <div class="school">Université de Mons (UMons)</div>
+            <div class="year">Promotion 2021</div>
+            <div class="specialization">
+                <strong>Spécialisation :</strong> Compétences informatiques & Prise de décision<br>
+                <em>Formation couvrant la finance, l'économétrie, la gestion de projet, les systèmes d'information et l'analyse de données appliquée à la prise de décision managériale.</em>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Languages -->
+<section class="languages" style="background: var(--bg-alt);">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Langues</div>
+            <h2 class="section-title">Compétences linguistiques</h2>
+        </div>
+        <div class="languages-grid fade-up">
+            <div class="lang-card">
+                <div class="lang-name">Français</div>
+                <div class="lang-level">C2 — Langue maternelle</div>
+                <div class="lang-desc">Maîtrise complète</div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="lang-card">
+                <div class="lang-name">Anglais</div>
+                <div class="lang-level">B1 — Intermédiaire</div>
+                <div class="lang-desc">Professionnel fonctionnel</div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width: 55%"></div></div>
+            </div>
+            <div class="lang-card">
+                <div class="lang-name">Néerlandais</div>
+                <div class="lang-level">A2 — Élémentaire</div>
+                <div class="lang-desc">Notions de base</div>
+                <div class="lang-bar"><div class="lang-bar-fill" style="width: 25%"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="section-inner">
+        <div class="section-header fade-up">
+            <div class="section-label">Contact</div>
+            <h2 class="section-title">Travaillons ensemble</h2>
+        </div>
+        <div class="contact-grid fade-up">
+            <a href="mailto:mavrick.malengreaux.pro@gmail.com" class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>mavrick.malengreaux.pro@gmail.com</p>
+            </a>
+            <a href="tel:+32487852813" class="contact-card">
+                <i class="fas fa-phone"></i>
+                <h4>Téléphone</h4>
+                <p>+32 (0)487/85.28.13</p>
+            </a>
+            <a href="https://linkedin.com/in/malengreaux-mavrick-ai-budget" target="_blank" rel="noopener" class="contact-card">
+                <i class="fab fa-linkedin"></i>
+                <h4>LinkedIn</h4>
+                <p>malengreaux-mavrick-ai-budget</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Mavrick Malengreaux — Tous droits réservés
+</footer>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Active link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY + 100;
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute('id');
+            const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+            if (link) {
+                link.classList.toggle('active', scrollY >= top && scrollY < top + height);
+            }
+        });
+    });
+
+    // Fade-up animation on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Animate language bars on scroll
+    const langObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.lang-bar-fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => { bar.style.width = width; }, 200);
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.languages-grid').forEach(el => langObserver.observe(el));
+</script>
+
+</body>
+</html>
